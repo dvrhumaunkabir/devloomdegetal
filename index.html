@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEVLOOM DIGITAL | Mobile App Developer</title>
+<meta name="description" content="DEVLOOM DIGITAL is a professional mobile application development company creating secure and user-friendly Android applications.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2461;
+  --blue:#1847c2;
+  --blue-light:#2d5be3;
+  --sky:#e8effe;
+  --gold:#c8a84b;
+  --white:#ffffff;
+  --off:#f7f8fc;
+  --text:#0d1a33;
+  --mid:#4a5568;
+  --light:#8494ae;
+  --border:#d6dff0;
+  --shadow:0 2px 16px rgba(13,36,97,0.08);
+  --shadow-lg:0 8px 40px rgba(13,36,97,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--off);color:var(--text);overflow-x:hidden;line-height:1.6;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--navy) 0%,#1340a8 60%,#1e52cc 100%);
+  padding:90px 40px 80px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:60px;
+  background:var(--off);clip-path:ellipse(55% 100% at 50% 100%);
+}
+.hero-inner{position:relative;z-index:1;max-width:700px;margin:auto;}
+.hero-logo-wrap{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:32px;animation:fadeUp 0.7s ease 0.1s both;}
+.logo-icon{
+  width:64px;height:64px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),rgba(255,255,255,0.08));
+  border:1.5px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#fff;
+  backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+.logo-text{text-align:left;}
+.logo-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:0.02em;line-height:1.1;}
+.logo-tagline{font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:0.18em;text-transform:uppercase;margin-top:3px;}
+.hero-divider{width:48px;height:2px;background:var(--gold);margin:0 auto 28px;animation:fadeUp 0.7s ease 0.25s both;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;color:#fff;line-height:1.18;margin-bottom:18px;animation:fadeUp 0.7s ease 0.3s both;}
+.hero-title em{font-style:italic;color:rgba(255,255,255,0.75);}
+.hero-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,0.75);max-width:480px;margin:0 auto 36px;line-height:1.75;animation:fadeUp 0.7s ease 0.4s both;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.5s both;}
+.btn-gold{
+  padding:13px 32px;background:var(--gold);color:var(--navy);
+  font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:14px;
+  letter-spacing:0.06em;text-transform:uppercase;border:none;border-radius:3px;
+  cursor:pointer;text-decoration:none;transition:all 0.2s;
+  box-shadow:0 4px 16px rgba(200,168,75,0.35);
+}
+.btn-gold:hover{background:#d4b45a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,168,75,0.45);}
+.btn-wht{
+  padding:13px 32px;background:transparent;color:#fff;
+  font-family:'Source Sans 3',sans-serif;font-weight:500;font-size:14px;
+  letter-spacing:0.06em;text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,0.45);border-radius:3px;
+  cursor:pointer;text-decoration:none;transition:all 0.2s;
+}
+.btn-wht:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.7);transform:translateY(-2px);}
+
+/* NAV */
+nav{background:var(--white);border-bottom:3px solid var(--blue);box-shadow:var(--shadow);position:sticky;top:0;z-index:200;}
+.nav-inner{max-width:1060px;margin:auto;display:flex;flex-direction:column;align-items:center;}
+.nav-brand{
+  padding:14px 0 10px;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;
+  color:var(--navy);text-decoration:none;letter-spacing:0.02em;display:flex;align-items:center;gap:10px;
+}
+.nav-brand-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;}
+.nav-menu{display:flex;width:100%;border-top:1px solid var(--border);}
+.nav-menu a{
+  flex:1;text-align:center;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--mid);text-decoration:none;padding:11px 8px;border-right:1px solid var(--border);
+  transition:all 0.2s;position:relative;
+}
+.nav-menu a:last-child{border-right:none;}
+.nav-menu a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transition:transform 0.25s;}
+.nav-menu a:hover{color:var(--blue);background:var(--sky);}
+.nav-menu a:hover::after{transform:scaleX(1);}
+
+/* SECTIONS */
+.wrap{max-width:1060px;margin:auto;padding:0 32px;}
+.section{padding:72px 0;}
+.divider{height:1px;background:var(--border);}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sec-label span{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);}
+.sec-label::before{content:'';width:28px;height:2px;background:var(--gold);}
+h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:12px;}
+.sub-p{font-size:15px;color:var(--mid);line-height:1.75;max-width:560px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;margin-top:40px;}
+.about-text p{font-size:15px;color:var(--mid);line-height:1.85;margin-bottom:18px;}
+.about-text strong{color:var(--text);font-weight:600;}
+.about-text .highlight{
+  font-family:'Source Serif 4',serif;font-style:italic;font-size:17px;color:var(--navy);
+  line-height:1.7;border-left:3px solid var(--gold);padding-left:18px;margin:24px 0;
+}
+.stats-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.stat-box{background:var(--white);padding:28px 24px;transition:background 0.2s;}
+.stat-box:hover{background:var(--sky);}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--navy);line-height:1;display:block;}
+.stat-bar{width:28px;height:3px;background:var(--gold);margin:8px 0 6px;}
+.stat-lbl{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--light);}
+
+/* APP CARD */
+.app-card{
+  background:var(--white);border:1px solid var(--border);border-radius:4px;padding:36px;max-width:480px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;transition:all 0.3s;
+}
+.app-card::before{content:'';position:absolute;top:0;left:0;width:4px;bottom:0;background:linear-gradient(to bottom,var(--blue),var(--gold));}
+.app-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.app-card-icon{width:56px;height:56px;border-radius:12px;background:var(--sky);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;}
+.app-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy);margin-bottom:10px;}
+.app-card p{font-size:14px;color:var(--mid);line-height:1.75;}
+.badge-dev{
+  display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:6px 14px;
+  background:#fff8e6;border:1px solid #e8c96a;border-radius:2px;
+  font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#7a5c10;
+}
+.badge-dev::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+/* POLICY */
+.policy-table{width:100%;border:1px solid var(--border);border-radius:4px;overflow:hidden;box-shadow:var(--shadow);}
+.policy-row{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--border);}
+.policy-row:last-child{border-bottom:none;}
+.policy-key{padding:20px 22px;background:#f0f4ff;border-right:1px solid var(--border);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);display:flex;align-items:flex-start;}
+.policy-val{padding:20px 24px;font-size:14px;color:var(--mid);line-height:1.8;background:var(--white);}
+
+/* TERMS */
+.terms-box{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:32px 36px;box-shadow:var(--shadow);position:relative;}
+.terms-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--blue-light));}
+.terms-box p{font-size:14px;color:var(--mid);line-height:1.9;}
+.terms-box strong{color:var(--text);}
+
+/* SUPPORT */
+.support-box{background:linear-gradient(135deg,var(--navy),#1847c2);border-radius:4px;padding:40px;max-width:520px;box-shadow:var(--shadow-lg);color:#fff;}
+.support-tag{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.support-email{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;margin:8px 0;}
+.support-note{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.contact-item{background:var(--white);padding:32px 28px;transition:background 0.2s;}
+.contact-item:hover{background:var(--sky);}
+.contact-icon-wrap{width:44px;height:44px;border-radius:8px;background:var(--sky);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px;}
+.contact-label{font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);margin-bottom:6px;}
+.contact-val{font-size:14px;font-weight:500;color:var(--text);}
+.contact-val a{color:var(--blue);text-decoration:none;}
+.contact-val a:hover{text-decoration:underline;}
+
+/* FOOTER */
+footer{background:var(--navy);padding:52px 32px 32px;text-align:center;}
+.footer-inner{max-width:1060px;margin:auto;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:6px;}
+.footer-sub{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:24px;}
+.footer-line{width:48px;height:2px;background:var(--gold);margin:0 auto 24px;}
+.footer-nav{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:28px;}
+.footer-nav a{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--gold);}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media(max-width:680px){
+  .about-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .policy-row{grid-template-columns:1fr;}
+  .policy-key{border-right:none;border-bottom:1px solid var(--border);}
+  .nav-menu a{font-size:10px;padding:9px 3px;}
+  .hero{padding:60px 20px 60px;}
+  .wrap{padding:0 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo-wrap">
+      <div class="logo-icon">D</div>
+      <div class="logo-text">
+        <div class="logo-name">DEVLOOM DIGITAL</div>
+        <div class="logo-tagline">Mobile Application Development</div>
+      </div>
+    </div>
+    <div class="hero-divider"></div>
+    <h1 class="hero-title">Innovative Apps for a<br><em>Smarter Tomorrow</em></h1>
+    <p class="hero-sub">Building secure, high-performance Android applications that simplify daily digital tasks and elevate user experience.</p>
+    <div class="hero-btns">
+      <a href="#apps" class="btn-gold">View Our Apps</a>
+      <a href="#contact" class="btn-wht">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- NAV UNDER HERO -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand"><span class="nav-brand-dot"></span>DEVLOOM DIGITAL</a>
+    <div class="nav-menu">
+      <a href="#about">About</a>
+      <a href="#apps">Apps</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#support">Support</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="sec-label reveal"><span>About the Company</span></div>
+    <h2 class="reveal">Who We Are</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p><strong>DEVLOOM DIGITAL</strong> is a professional mobile application development company based in Pabna, Bangladesh. We specialize in building secure, user-friendly Android applications designed to simplify daily digital tasks and improve productivity.</p>
+        <div class="highlight">"Our mission is to deliver software that users trust — intuitive by design, secure by default."</div>
+        <p>Each application undergoes rigorous testing before release to guarantee quality. We combine technical precision with a deep understanding of user needs to deliver products that make a real difference.</p>
+      </div>
+      <div class="stats-wrap reveal">
+        <div class="stat-box"><span class="stat-num">100%</span><div class="stat-bar"></div><span class="stat-lbl">Android Native</span></div>
+        <div class="stat-box"><span class="stat-num">24H</span><div class="stat-bar"></div><span class="stat-lbl">Support Response</span></div>
+        <div class="stat-box"><span class="stat-num">BD</span><div class="stat-bar"></div><span class="stat-lbl">Bangladesh Based</span></div>
+        <div class="stat-box"><span class="stat-num">∞</span><div class="stat-bar"></div><span class="stat-lbl">Quality First</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- APPS -->
+  <section id="apps" class="section">
+    <div class="sec-label reveal"><span>Our Portfolio</span></div>
+    <h2 class="reveal">Applications</h2>
+    <p class="sub-p reveal" style="margin-bottom:36px;">Every app is built with focus on performance, security, and user simplicity.</p>
+    <div class="app-card reveal">
+      <div class="app-card-icon">⚙️</div>
+      <h3>Application Name Coming Soon</h3>
+      <p>Our first Android application is currently under active development. It will be officially announced and published on Google Play Store for users worldwide.</p>
+      <div class="badge-dev">In Development</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="section">
+    <div class="sec-label reveal"><span>Legal</span></div>
+    <h2 class="reveal">Privacy Policy</h2>
+    <p class="sub-p reveal" style="margin-bottom:32px;">We are committed to protecting your privacy and handling your data with transparency.</p>
+    <div class="policy-table reveal">
+      <div class="policy-row"><div class="policy-key">Information Collected</div><div class="policy-val">Device information, OS version, and anonymized usage data may be collected to optimize application performance.</div></div>
+      <div class="policy-row"><div class="policy-key">Data Usage</div><div class="policy-val">Collected data is used exclusively for improving app performance, resolving bugs, and enhancing user experience. We do not sell your data.</div></div>
+      <div class="policy-row"><div class="policy-key">Third-Party Services</div><div class="policy-val">Trusted analytics providers may collect anonymized data in accordance with their own privacy policies and applicable regulations.</div></div>
+      <div class="policy-row"><div class="policy-key">Security</div><div class="policy-val">We implement industry-standard security measures to protect against unauthorized access or disclosure of your information.</div></div>
+      <div class="policy-row"><div class="policy-key">Children</div><div class="policy-val">Our applications are not intended for children under 13. We do not knowingly collect personal data from minors.</div></div>
+      <div class="policy-row"><div class="policy-key">Contact</div><div class="policy-val">For privacy inquiries: <strong style="color:var(--navy)">support@devloomdigital.com</strong></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TERMS -->
+  <section id="terms" class="section">
+    <div class="sec-label reveal"><span>Legal</span></div>
+    <h2 class="reveal">Terms of Use</h2>
+    <div class="terms-box reveal" style="margin-top:28px;">
+      <p>By downloading or using our applications, you agree to these terms and conditions. Our applications are provided <strong>"as is"</strong> without warranties of any kind, express or implied. Users must not misuse, reverse engineer, decompile, or use our applications for any unlawful purpose. We reserve the right to update, modify, or discontinue any application at any time without prior notice. Continued use following any update constitutes your acceptance of revised terms.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SUPPORT -->
+  <section id="support" class="section">
+    <div class="sec-label reveal"><span>Customer Service</span></div>
+    <h2 class="reveal">App Support</h2>
+    <p class="sub-p reveal" style="margin-bottom:32px;">Our support team is ready to assist. You will receive a response within 24 to 48 hours.</p>
+    <div class="support-box reveal">
+      <div class="support-tag">Direct Support Line</div>
+      <div class="support-email">support@devloomdigital.com</div>
+      <p class="support-note">Please include your device model and operating system version when submitting your request for a faster resolution.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="sec-label reveal"><span>Get in Touch</span></div>
+    <h2 class="reveal">Contact Information</h2>
+    <p class="sub-p reveal" style="margin-bottom:32px;">Reach us for partnerships, inquiries, or any questions.</p>
+    <div class="contact-grid reveal">
+      <div class="contact-item">
+        <div class="contact-icon-wrap">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val"><a href="mailto:support@devloomdigital.com">support@devloomdigital.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📞</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val"><a href="tel:+8801766894863">+880 1766-894863</a></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">DEVLOOM DIGITAL</div>
+    <div class="footer-sub">Mobile Application Development · Pabna, Bangladesh</div>
+    <div class="footer-line"></div>
+    <div class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#apps">Apps</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Use</a>
+      <a href="#support">Support</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 DEVLOOM DIGITAL. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 60);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
